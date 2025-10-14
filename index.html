@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Statistics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 My Spotify Statistics</h1>
+            <p class="subtitle">Analyze your listening history with advanced insights</p>
+        </header>
+
+        <div class="file-upload">
+            <label for="fileInput" class="upload-btn">
+                📂 Load Streaming History Files
+            </label>
+            <input type="file" id="fileInput" multiple accept=".json" style="display: none;">
+            <p class="file-status" id="fileStatus">No files loaded</p>
+        </div>
+
+        <div class="time-filters">
+            <button class="filter-btn active" data-period="all">All Time</button>
+            <button class="filter-btn" data-period="thisYear">This Year</button>
+            <button class="filter-btn" data-period="thisMonth">This Month</button>
+            <button class="filter-btn" data-period="month">Last 30 Days</button>
+            <button class="filter-btn" data-period="week">Last 7 Days</button>
+            <button class="filter-btn" data-period="today">Today</button>
+            <div class="date-picker-container">
+                <label for="datePicker">Specific Day:</label>
+                <input type="date" id="datePicker" class="date-picker">
+            </div>
+        </div>
+
+        <div class="date-range-info" id="dateRangeInfo" style="display: none;">
+            <h4>Data Range</h4>
+            <p id="dateRangeText"></p>
+        </div>
+
+        <div class="stats-overview" id="statsOverview">
+            <div class="stat-card">
+                <h3>Total Plays</h3>
+                <p class="stat-value" id="totalPlays">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Time</h3>
+                <p class="stat-value" id="totalTime">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Unique Artists</h3>
+                <p class="stat-value" id="uniqueArtists">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Unique Tracks</h3>
+                <p class="stat-value" id="uniqueTracks">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average Daily</h3>
+                <p class="stat-value" id="averageDaily">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Top Genre</h3>
+                <p class="stat-value" id="topGenre">-</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="artists">Top Artists</button>
+            <button class="tab-btn" data-tab="tracks">Top Tracks</button>
+            <button class="tab-btn" data-tab="timeline">Timeline</button>
+            <button class="tab-btn" data-tab="insights">Insights</button>
+        </div>
+
+        <div class="content">
+            <div class="tab-content active" id="artists">
+                <h2>Top Artists</h2>
+                <div class="sort-controls">
+                    <button class="sort-btn active" data-sort="time" data-tab="artists">By Time Listened</button>
+                    <button class="sort-btn" data-sort="plays" data-tab="artists">By Number of Plays</button>
+                    <button class="sort-btn" data-sort="tracks" data-tab="artists">By Track Count</button>
+                    <button class="sort-btn" data-sort="recent" data-tab="artists">Most Recent</button>
+                </div>
+                <div class="list" id="artistList">
+                    <p class="empty-state">Load your streaming history to see statistics</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tracks">
+                <h2>Top Tracks</h2>
+                <div class="sort-controls">
+                    <button class="sort-btn active" data-sort="time" data-tab="tracks">By Time Listened</button>
+                    <button class="sort-btn" data-sort="plays" data-tab="tracks">By Number of Plays</button>
+                    <button class="sort-btn" data-sort="recent" data-tab="tracks">Most Recent</button>
+                    <button class="sort-btn" data-sort="alphabetical" data-tab="tracks">Alphabetical</button>
+                </div>
+                <div class="list" id="trackList">
+                    <p class="empty-state">Load your streaming history to see statistics</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="timeline">
+                <h2>Listening Timeline</h2>
+                <div class="sort-controls">
+                    <button class="sort-btn active" data-sort="daily" data-tab="timeline">Daily View</button>
+                    <button class="sort-btn" data-sort="weekly" data-tab="timeline">Weekly View</button>
+                    <button class="sort-btn" data-sort="monthly" data-tab="timeline">Monthly View</button>
+                    <button class="sort-btn" data-sort="hourly" data-tab="timeline">By Hour</button>
+                    <button class="sort-btn" data-sort="tracks" data-tab="timeline">Song Timeline</button>
+                </div>
+                <div id="timelineChart"></div>
+            </div>
+
+            <div class="tab-content" id="insights">
+                <h2>Listening Insights</h2>
+                <div id="insightsContent">
+                    <p class="empty-state">Load your streaming history to see insights</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
